@@ -1,4 +1,4 @@
-@font-face{font-family:CardKo;src:url(card-ko.woff2?v=1226) format('woff2');font-weight:700}@font-face{font-family:CardKo;src:url(card-ko-r.woff2?v=1226) format('woff2');font-weight:400}@font-face{font-family:CardHan;src:url(card-han.woff2) format('woff2');font-weight:700}
+@font-face{font-family:CardKo;src:url(card-ko.woff2?v=1226c) format('woff2');font-weight:700}@font-face{font-family:CardKo;src:url(card-ko-r.woff2?v=1226c) format('woff2');font-weight:400}@font-face{font-family:CardHan;src:url(card-han.woff2) format('woff2');font-weight:700}
 :root{color-scheme:light;--ink:#1b1f27;--ink2:#465062;--ink3:#667080;--line:#dfe3e9;--soft:#f6f7f9;--red:#b23427;--e0:#26734d;--e1:#b23427;--e2:#8a6414;--e3:#59606b;--e4:#23507f}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.7 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}

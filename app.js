@@ -92,13 +92,14 @@ function drawCard(i,full){if(full===undefined)full=LONG;var x=ILJU[i],e=(i%10)>>
   var brk=function(s,w){var L=[''],k=0;s.split(' ').forEach(function(q){if(L[k]&&g.measureText(L[k]+' '+q).width>w){k++;L[k]=''}L[k]+=(L[k]?' ':'')+q});return L},bal=function(s,w){var n=brk(s,w).length,v=w;while(n>1&&v>w*.5&&brk(s,v-10).length===n)v-=10;return brk(s,v)};
   if(full){g.textAlign='center';g.font='700 42px '+KO;g.fillStyle='#4a4740';g.fillText(x.k,540,y+64);
    g.font='400 32px '+KO;var T=bal(x.t.join(' '),790);g.font='400 31px '+KO;var IT=[['강점',x.s],['주의할 점',x.c],['대하는 법',x.h]].map(function(q){return[q[0],bal(q[1],620)]}),n=IT.reduce(function(v,q){return v+q[1].length},0);
-   var top=y+88,bot=1196,free=bot-top-T.length*44-n*42,gp=Math.min(20,Math.max(8,free/5)),yy=top+(free-gp*4)/2+32;
+   var top=y+88,bot=1220,free=bot-top-T.length*44-n*42,gp=Math.min(20,Math.max(8,free/5)),yy=top+(free-gp*4)/2+32;
    g.font='400 32px '+KO;T.forEach(function(l){g.fillText(l,540,yy);yy+=44});yy+=gp-24;
    g.strokeStyle=EC[e];g.globalAlpha=.7;g.lineWidth=1.5;g.beginPath();g.moveTo(480,yy);g.lineTo(600,yy);g.stroke();g.globalAlpha=1;yy+=gp+28;
    g.textAlign='left';IT.forEach(function(q){g.font='700 29px '+KO;g.fillStyle=EK[e];g.fillText(q[0],140,yy);g.font='400 31px '+KO;g.fillStyle='#3d3a34';q[1].forEach(function(l){g.fillText(l,322,yy);yy+=42});yy+=gp});window.__fit=[i,free,T.length,n,yy];g.textAlign='center'}
   else{g.textAlign='center';g.font='700 44px '+KO;g.fillStyle='#4a4740';g.fillText(x.k,540,y+80);
   g.font='400 38px '+KO;g.fillStyle='#4a4740';var L=[''],k=0;x.t[0].split(' ').forEach(function(q){if(g.measureText(L[k]+' '+q).width>800){k++;L[k]=''}L[k]+=(L[k]?' ':'')+q});L.forEach(function(l,n){g.fillText(l,540,y+(L.length>1?142:150)+n*50)});}
-  foot(g,e);
+  g.font='400 26px '+KO;g.fillStyle='#7A7568';g.fillText('일주의 상징으로 읽는 성향 이야기',540,1262);
+  g.font='400 11px '+KO;g.fillStyle='#8a8172';g.fillText('blog.naver.com/ion459',540,1311);
   g.font='700 42px '+KO;if(m[1])g.drawImage(m[1],540+g.measureText(x.k).width/2+14,y+26,46,46);
   return c})}
 function foot(g,e){g.textAlign='center';g.font='700 31px '+KO1;g.fillStyle=EK[e];g.fillText('나는 어떤 일주일까?',540,1242);g.font='400 28px '+KO1;g.fillStyle='#6d6759';g.fillText('blog.naver.com/ion459',540,1279)}
@@ -117,7 +118,6 @@ function drawPair(a,b,d){var o=result(a,b,d),D=ILJU_REL[d],e=(a%10)>>1,e2=(b%10)
     g.font='700 48px '+HN1;g.fillStyle=EK[p[1]];g.fillText(ha,x0,GY+SH+58);g.fillStyle=EK[R.bEl[i%12]];g.fillText(hb,x0+wa,GY+SH+58);g.fillStyle='#2b2a27';g.font='700 34px '+KO1;g.fillText(k,x0+wa+wb+14,GY+SH+54);
     g.textAlign='center';g.font='400 27px '+KO1;g.fillStyle='#4a4740';g.fillText(ILJU[i].k,cx,GY+SH+98);
     var who=n?'상대':'나';g.font='700 25px '+KO1;var ww=g.measureText(who).width+30;rr(g,x+16,GY+16,ww,42,21);g.fillStyle='rgba(255,251,242,.94)';g.fill();g.fillStyle='#2b2a27';g.fillText(who,x+16+ww/2,GY+46)});
-  var cy=GY+SH/2;g.beginPath();g.arc(540,cy,56,0,7);g.fillStyle=PAPER;g.fill();g.lineWidth=3;g.strokeStyle=gr;g.stroke();g.lineWidth=6;[[-13,EK[e]],[13,EK[e2]]].forEach(function(o){g.beginPath();g.arc(540+o[0],cy,20,0,7);g.strokeStyle=o[1];g.stroke()});g.beginPath();g.arc(527,cy,20,-.95,.1);g.strokeStyle=EK[e];g.stroke();
   var H=null,hs=42;for(;;hs-=2){g.font='700 '+hs+'px '+KO1;H=bal(g,o.lines[0],880);if(H.length<=2||hs<=32)break}
   var rows=[['해 보기',o.tips[0]],['',o.tips[1]],['부딪힐 때',o.fr],['푸는 법',o.fix]],fs=38,lh=50,L,n,top=GY+SH+98,bot=1200;
   for(;;fs-=1){g.font='400 '+fs+'px '+KO1;lh=Math.round(fs*1.32);L=rows.map(function(q){return[q[0],bal(g,q[1],724)]});n=L.reduce(function(v,q){return v+q[1].length},0);
