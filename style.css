@@ -1,4 +1,4 @@
-@font-face{font-family:CardKo;src:url(card-ko.woff2) format('woff2');font-weight:700}@font-face{font-family:CardKo;src:url(card-ko-r.woff2) format('woff2');font-weight:400}@font-face{font-family:CardHan;src:url(card-han.woff2) format('woff2');font-weight:700}
+@font-face{font-family:CardKo;src:url(card-ko.woff2?v=1226) format('woff2');font-weight:700}@font-face{font-family:CardKo;src:url(card-ko-r.woff2?v=1226) format('woff2');font-weight:400}@font-face{font-family:CardHan;src:url(card-han.woff2) format('woff2');font-weight:700}
 :root{color-scheme:light;--ink:#1b1f27;--ink2:#465062;--ink3:#667080;--line:#dfe3e9;--soft:#f6f7f9;--red:#b23427;--e0:#26734d;--e1:#b23427;--e2:#8a6414;--e3:#59606b;--e4:#23507f}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.7 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
@@ -36,3 +36,10 @@ footer{margin-top:34px;font-size:15px;color:var(--ink3)}a{color:var(--e4)}
 .doors{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.doors button{font:inherit;font-size:16px;min-height:46px;background:#fff;color:var(--ink);border:1.5px solid #aab2be;border-radius:23px;cursor:pointer}.doors button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .who{font-weight:700;margin-top:16px!important}.worknote{font-size:15px;color:var(--ink2);background:var(--soft);padding:12px 14px;border-radius:8px;margin-top:20px!important}
 @media(min-width:640px){.doors{grid-template-columns:repeat(6,1fr)}}
+
+.place{display:block;margin-top:14px}.hint{font-size:15px;color:var(--ink2);margin:8px 0 0}.place.need select{border:2.5px solid var(--red)}
+.done{font-size:15px;color:var(--e0);text-align:center;margin:10px 0 0;min-height:26px}
+.toblog{display:block;margin-top:22px;border:1.5px solid var(--red);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink);background:#fffaf8}.toblog b{display:block;color:var(--red);font-size:18px}.toblog span{font-size:16px;color:var(--ink2)}
+.pairbox{margin-top:22px}.pairbox summary{font-weight:700;color:var(--ink);font-size:17px}
+#pick button span{white-space:nowrap}
+#pick small{text-align:right}
