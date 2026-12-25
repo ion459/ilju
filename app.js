@@ -139,8 +139,9 @@ function send(job,name,say,done){var msg=say+'\n'+BLOG,copied=false;
   job.then(function(b){var f=window.File?new File([b],name+'.png',{type:'image/png'}):null;
   if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches)return navigator.share({files:[f]}).then(function(){tell('카드를 보냈습니다.')},function(){tell('')});
   var a=el('a',{href:URL.createObjectURL(b),download:name+'.png'});document.body.appendChild(a);a.click();a.remove();return cp.then(function(){tell('카드를 저장했습니다.')})})}
-['pa','pb'].forEach(function(s){$(s).appendChild(el('option',{value:'',text:'고르기'}));for(var i=0;i<60;i++)$(s).appendChild(el('option',{value:i,text:ko(i)+' '+hj(i)}));$(s).addEventListener('change',pair)});
-for(var i=0;i<60;i++)(function(i){$('grid').appendChild(el('button',{type:'button',text:ko(i),on:function(){$('chart').hidden=$('pick').hidden=true;setMe(i,true)}}))})(i);
+var ORD=[];for(var a=0;a<10;a++)for(var b=a%2;b<12;b+=2)ORD.push((6*a-5*b+60)%60);
+['pa','pb'].forEach(function(s){$(s).appendChild(el('option',{value:'',text:'고르기'}));for(var g=0;g<10;g++){var o=el('optgroup',{label:R.SK[g]+' '+R.S[g]});ORD.slice(g*6,g*6+6).forEach(function(i){o.appendChild(el('option',{value:i,text:ko(i)+' '+hj(i)}))});$(s).appendChild(o)}$(s).addEventListener('change',pair)});
+ORD.forEach(function(i){$('grid').appendChild(el('button',{type:'button',text:ko(i),on:function(){$('chart').hidden=$('pick').hidden=true;setMe(i,true)}}))});
 var q=/^#p=(\d+)-(\d+)(?:-(\w+))?$/.exec(location.hash);if(q&&q[1]<60&&q[2]<60){$('pa').value=+q[1];$('pb').value=+q[2];setDoor(DOORS.indexOf(q[3])<0?'fri':q[3]);$('pairsec').scrollIntoView()}
 window.IljuDraw=drawCard;window.IljuDrawPair=drawPair;window.IljuPair=result;
 })();
