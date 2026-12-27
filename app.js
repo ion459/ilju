@@ -2,10 +2,17 @@
 var R=IljuRel,E=IljuEngine,W=ILJU_W,BLOG='https://blog.naver.com/ion459',$=function(i){return document.getElementById(i)},me=null,door='fam',DOORS=['fam','fri','lov','col','bos','sub'];
 var hj=function(i){return R.S[i%10]+R.Z[i%12]},ko=function(i){return R.SK[i%10]+R.ZK[i%12]};
 function el(t,a,k){var e=document.createElement(t);for(var x in a||{})x==='text'?e.textContent=a[x]:x==='cls'?e.className=a[x]:x==='on'?e.addEventListener('click',a[x]):e.setAttribute(x,a[x]);(k||[]).forEach(function(c){e.appendChild(typeof c==='string'?document.createTextNode(c):c)});return e}
+var KEY=[1412251251],WEEK=6048e5,OPEN=false;
+function fnv(t){for(var x=2166136261,i=0;i<t.length;i++)x=Math.imul(x^t.charCodeAt(i),16777619);return x>>>0}
+function box(k,v){for(var i=0;i<2;i++)try{var b=i?sessionStorage:localStorage;if(v===undefined){var g=b.getItem(k);if(g)return g}else{b.setItem(k,v);return}}catch(e){}return null}
+function enter(){var k=/[?&]k=([\w-]+)/.exec(location.search),t=+box('ilju_open');OPEN=!!(k&&KEY.indexOf(fnv(k[1]))>=0)||OPEN||t>0&&Math.abs(Date.now()-t)<WEEK;if(OPEN)box('ilju_open',String(Date.now()));
+  if(k)try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
+function blogTo(i){return i!=null&&ILJU_POST[i]||ILJU_DOOR||BLOG}
 function clear(n){while(n.firstChild)n.removeChild(n.firstChild)}
 var bat=function(w){return(w.charCodeAt(w.length-1)-0xAC00)%28>0},iga=function(w){return w+(bat(w)?'이':'가')};
 function gz(i){return el('span',{},[el('span',{cls:'c'+((i%10)>>1),text:R.S[i%10]}),el('span',{cls:'c'+R.bEl[i%12],text:R.Z[i%12]})])}
 var PLACE=[['서울·경기·인천',[['서울',126.98],['인천',126.71],['수원',127.03],['고양·파주',126.8],['성남·용인',127.15],['평택',127.11],['의정부·양주',127.05]]],['강원',[['춘천',127.73],['원주',127.95],['강릉',128.9],['속초',128.59],['동해·삼척',129.13],['태백',128.99],['철원',127.31]]],['충청',[['대전',127.38],['세종',127.29],['청주',127.49],['충주',127.93],['제천',128.19],['천안·아산',127.1],['서산·태안',126.45],['보령',126.61]]],['전라',[['광주',126.85],['전주',127.15],['군산',126.74],['익산',126.96],['남원',127.39],['목포',126.39],['순천',127.49],['여수',127.66],['해남·완도',126.6]]],['경상',[['대구',128.6],['부산',129.08],['울산',129.31],['포항',129.36],['경주',129.22],['안동',128.73],['구미·김천',128.34],['상주·문경',128.17],['창원·마산',128.68],['진주',128.11],['거제·통영',128.6],['울릉도',130.9]]],['제주',[['제주',126.53],['서귀포',126.56]]],['그 밖',[['백령도',124.7],['북한 평양',125.75],['북한 함흥',127.54]]]];
+enter();
 PLACE.forEach(function(g){var o=el('optgroup',{label:g[0]});g[1].forEach(function(p){o.appendChild(el('option',{value:p[0]+'|'+p[1],text:p[0]}))});$('place').appendChild(o)});
 $('place').appendChild(el('option',{value:'?',text:'모르겠습니다'}));$('place').appendChild(el('option',{value:'x',text:'해외'}));
 $('place').addEventListener('change',function(){$('place').parentNode.className='place'});
@@ -36,14 +43,14 @@ function show(p,r){var c=$('chart');clear(c);c.hidden=false;
 function setMe(i,scroll){me=i;$('pa').value=i;var x=ILJU[i],c=$('card');clear(c);$('cardsec').hidden=$('recsec').hidden=false;
   var pic=el('img',{cls:'pic',alt:ko(i)+'일주 카드. '+x.k+'. '+x.t.join(' ')+' 강점 '+x.s+' 주의할 점 '+x.c+' 대하는 법 '+x.h,width:1080,height:1350});
   blobOf(i).then(function(b){if(me===i)pic.src=URL.createObjectURL(b)});
-  c.appendChild(pic);c.appendChild(el('div',{cls:'acts mid'},[el('button',{type:'button',cls:'btn red',text:'카드 보내기 · 저장',on:function(){send(blobOf(i),ko(i)+'일주','나는 '+ko(i)+'일주래. 너는 어떤 일주야?',c.querySelector('.done'))}})]));c.appendChild(el('p',{cls:'done',role:'status'}));c.appendChild(toBlog(i));
+  c.appendChild(pic);c.appendChild(el('div',{cls:'acts mid'},[el('button',{type:'button',cls:'btn ink',text:'카드 보내기 · 저장',on:function(){send(blobOf(i),ko(i)+'일주','나는 '+ko(i)+'일주래. 너는 어떤 일주야?',c.querySelector('.done'))}})]));c.appendChild(el('p',{cls:'done',role:'status'}));c.appendChild(toBlog(i));
   c.appendChild(el('div',{cls:'detail'},[el('h3',{text:ko(i)+'일주 카드 크게 읽기'}),el('p',{text:x.t.join(' ')}),
    el('dl',{},[el('dt',{text:'강점'}),el('dd',{text:x.s}),el('dt',{text:'주의할 점'}),el('dd',{text:x.c}),el('dt',{text:'대하는 법'}),el('dd',{text:x.h})]),
    el('p',{cls:'basis',text:'어떤 글자에서 읽었나: '+x.b.join(' · ')})]));
   rec();pair();if(scroll)$('cardsec').scrollIntoView({behavior:'smooth'})}
 function toBlog(i){var t=new Date(Date.UTC(2027,0,1+(i-16+60)%60)),open=Date.now()>=t.getTime()-9*36e5+7*36e5,k=ko(i)+'일주';
-  return el('a',{cls:'toblog',href:ILJU_POST[i]||BLOG,target:'_blank',rel:'noopener'},[el('b',{text:open?k+' 이야기, 블로그에서 더 읽기':k+' 이야기는 '+(t.getUTCMonth()+1)+'월 '+t.getUTCDate()+'일에 열립니다'}),
-   el('span',{text:open?'일상 장면, 옛 책의 구절, 심리학·데이터·AI의 눈으로 다시 본 '+k+'입니다.':'그날의 일진에 맞추어 블로그에 하루 한 편씩 올립니다. 먼저 올라온 이야기부터 읽어 보세요.'})])}
+  return el('a',{cls:'toblog',href:blogTo(i),target:'_blank',rel:'noopener',referrerpolicy:'origin'},[el('b',{text:open?k+' 이야기, 블로그에서 더 읽기':'블로그에서 일주 이야기 읽기'}),
+   el('span',{text:open?'일상 장면, 옛 책의 구절, 심리학·데이터·AI의 눈으로 다시 본 '+k+'입니다.':k+' 이야기는 그날의 일진에 맞추어 '+(t.getUTCMonth()+1)+'월 '+t.getUTCDate()+'일에 올라옵니다. 먼저 올라온 글부터 읽어 보세요.'})])}
 function why(a,b){var r=R.of(a,b),s={hap:'천간이 합을 이루고,',chung:'천간이 서로를 깨우고,',same:'천간이 같고,',sib:'같은 '+R.EL[(a%10)>>1]+' 기운이고,',gen:r.s.from==='a'?'내가 북돋아 주고,':'나를 북돋아 주고,',ctl:r.s.from==='a'?'내가 다잡아 주고,':'나를 다잡아 주고,'}[r.s.t];
   var k=r.b.includes('same')?'지지가 같아 생활의 결이 닮았습니다.':r.b.includes('yuk')?'지지는 육합으로 맞물립니다.':r.b.includes('sam')?'지지는 같은 목표를 향합니다.':r.b.includes('bang')?'지지는 같은 계절에 있습니다.':r.ta*r.tb<0?'계절의 온도가 달라 서로에게 새롭습니다.':'지지는 서로의 거리를 지켜 줍니다.';
   if(r.b.includes('hae')&&!r.b.includes('bang')||r.b.includes('pa')&&!r.b.includes('yuk'))k='지지는 가끔 다시 맞춰 볼 일이 생깁니다.';return s+' '+k}
@@ -65,11 +72,15 @@ function result(a,b,d){d=d||door;var r=R.of(a,b),D=ILJU_REL[d],g=((((b%10)>>1)-(
   if(za===zb&&[4,6,9,11].indexOf(za)>=0)o.lines.push(f(W.self));
   if(r.ta*r.tb<0)o.lines.push(W.temp.mix.replace('{c}',r.ta<0?na:nb).replace('{w}',r.ta<0?nb:na));
   return o}
+function gate(a){var p=ILJU_POST[a]?ko(a)+'일주 글에서 열기':'블로그에서 열기';
+  return el('div',{cls:'gate'},[el('b',{text:'나머지는 블로그에서 열립니다'}),el('p',{text:'블로그 글 속의 일주 페이지 링크를 누르면 카드 전체가 열립니다. 저장하고 보낼 수도 있습니다.'}),
+   el('a',{cls:'go',href:blogTo(a),target:'_blank',rel:'noopener',referrerpolicy:'origin',text:p}),el('small',{text:'한 번 열면 이 기기에서 7일 동안 그대로 쓸 수 있습니다.'})])}
 function pair(){var a=+$('pa').value,b=+$('pb').value,x=$('pair');clear(x);if($('pa').value===''||$('pb').value==='')return;var o=result(a,b),D=ILJU_REL[door],d=door,key=[a,b,d].join();x.setAttribute('data-k',key);
-  var pic=el('img',{cls:'pic',width:1080,height:1350,alt:ko(a)+'일주와 '+ko(b)+'일주가 '+D.n+' 만나면. '+o.lines[0]+' '+o.tips.join(' ')+' '+o.fr+' '+o.fix}),job=toBlob(drawPair(a,b,d)),done=el('p',{cls:'done',role:'status'});
+  var pic=el('img',{cls:'pic',width:1080,height:1350,alt:ko(a)+'일주와 '+ko(b)+'일주가 '+D.n+' 만나면. '+o.lines[0]+(OPEN?' '+o.tips.join(' ')+' '+o.fr+' '+o.fix:'')}),job=toBlob(drawPair(a,b,d,!OPEN)),done=el('p',{cls:'done',role:'status'});
   job.then(function(f){if(x.getAttribute('data-k')===key)pic.src=URL.createObjectURL(f)});
   x.appendChild(el('div',{cls:'acts'}));x.appendChild(pic);
-  x.appendChild(el('div',{cls:'acts mid'},[el('button',{type:'button',cls:'btn red',text:'두 사람 카드 보내기 · 저장',on:function(){send(job,ko(a)+'_'+ko(b)+'_'+D.n,D.w?'우리 둘이 함께 일하면 이런 사이라고 하네요. 어떻게 생각하세요?':'우리 둘이 이런 사이래 ㅎㅎ 어떻게 생각해?',done)}})]));x.appendChild(done);
+  if(!OPEN)return void x.appendChild(gate(a));
+  x.appendChild(el('div',{cls:'acts mid'},[el('button',{type:'button',cls:'btn ink',text:'두 사람 카드 보내기 · 저장',on:function(){send(job,ko(a)+'_'+ko(b)+'_'+D.n,D.w?'우리 둘이 함께 일하면 이런 사이라고 하네요. 어떻게 생각하세요?':'우리 둘이 이런 사이래 ㅎㅎ 어떻게 생각해?',done)}})]));x.appendChild(done);
   x.appendChild(el('details',{cls:'pairbox'},[el('summary',{text:'글로 자세히 읽기'}),el('div',{cls:'hj'},[gz(a),' · ',gz(b)]),el('p',{cls:'tone'},['살펴볼 결 '].concat(o.tone.map(function(t){return el('span',{text:t})}))),el('p',{cls:'memo',text:W.hint}),el('p',{cls:'who',text:D.who})].concat(o.lines.map(function(l){return el('p',{text:l})}),
    [el('h3',{text:'잘 지내기 위한 세 가지'}),el('ol',{},o.tips.map(function(t){return el('li',{text:t})}).concat([el('li',{},[el('b',{text:'나를 대할 때: '}),ILJU[a].h,el('br'),el('b',{text:'상대를 대할 때: '}),ILJU[b].h])])),
    el('h3',{text:'부딪히기 쉬운 지점과 푸는 법'}),el('p',{text:o.fr}),el('p',{text:'→ '+o.fix}),
@@ -103,7 +114,7 @@ function drawCard(i,full){if(full===undefined)full=LONG;var x=ILJU[i],e=(i%10)>>
   g.font='700 42px '+KO;if(m[1])g.drawImage(m[1],540+g.measureText(x.k).width/2+14,y+26,46,46);
   return c})}
 function foot(g,e){g.textAlign='center';g.font='700 31px '+KO1;g.fillStyle=EK[e];g.fillText('나는 어떤 일주일까?',540,1242);g.font='400 28px '+KO1;g.fillStyle='#6d6759';g.fillText('blog.naver.com/ion459',540,1279)}
-function drawPair(a,b,d){var o=result(a,b,d),D=ILJU_REL[d],e=(a%10)>>1,e2=(b%10)>>1,im=function(i){return load('img/'+(i<10?'0':'')+i+'.webp')};
+function drawPair(a,b,d,peek){var o=result(a,b,d),D=ILJU_REL[d],e=(a%10)>>1,e2=(b%10)>>1,im=function(i){return load('img/'+(i<10?'0':'')+i+'.webp')};
   return Promise.all([im(a),im(b),load('seal.png'),fonts()]).then(function(m){
   var c=el('canvas',{width:1080,height:1350}),g=c.getContext('2d');
   g.fillStyle='#fff';g.fillRect(0,0,1080,1350);rr(g,32,32,1016,1286,16);g.fillStyle=PAPER;g.fill();
@@ -124,8 +135,9 @@ function drawPair(a,b,d){var o=result(a,b,d),D=ILJU_REL[d],e=(a%10)>>1,e2=(b%10)
     if(top+34+H.length*(hs+12)+24+n*lh+3*12<=bot||fs<=26)break}
   var used=H.length*(hs+12)+n*lh,gap=Math.min(26,(bot-top-used)/6.2),y=top+gap*1.25+hs;
   g.textAlign='center';g.font='700 '+hs+'px '+KO1;g.fillStyle='#2b2a27';H.forEach(function(l){g.fillText(l,540,y);y+=hs+12});
-  y+=gap*1.1+fs-hs;g.textAlign='left';L.forEach(function(q){if(q[0]){g.font='700 '+(fs-2)+'px '+KO1;g.fillStyle=EK[e];g.fillText(q[0],88,y)}g.font='400 '+fs+'px '+KO1;g.fillStyle='#2b2a27';q[1].forEach(function(l){g.fillText(l,262,y);y+=lh});y+=gap*.8});
+  var cut=Math.round(y-hs+8);y+=gap*1.1+fs-hs;g.textAlign='left';L.forEach(function(q){if(q[0]){g.font='700 '+(fs-2)+'px '+KO1;g.fillStyle=EK[e];g.fillText(q[0],88,y)}g.font='400 '+fs+'px '+KO1;g.fillStyle='#2b2a27';q[1].forEach(function(l){g.fillText(l,262,y);y+=lh});y+=gap*.8});
   window.__pfit=[a,b,d,H.length,hs,fs,n,Math.round(y-gap*.8-lh),Math.round(gap*10)/10];
+  if(peek){var hh=1204-cut,s1=el('canvas',{width:44,height:Math.round(hh/22)}),q1=s1.getContext('2d');q1.imageSmoothingQuality='high';q1.drawImage(c,56,cut,968,hh,0,0,s1.width,s1.height);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.fillStyle=PAPER;g.fillRect(56,cut,968,hh);g.drawImage(s1,0,0,s1.width,s1.height,56,cut,968,hh)}
   foot(g,e);return c})}
 var KO1='CardKo,CardHan,"Nanum Myeongjo","Noto Serif KR",serif',HN1='CardHan,"Noto Serif KR","Noto Serif CJK KR",serif';
 function brk(g,s,w){var L=[''],k=0;s.split(' ').forEach(function(q){if(L[k]&&g.measureText(L[k]+' '+q).width>w){k++;L[k]=''}L[k]+=(L[k]?' ':'')+q});return L}
@@ -143,5 +155,7 @@ var ORD=[];for(var a=0;a<10;a++)for(var b=a%2;b<12;b+=2)ORD.push((6*a-5*b+60)%60
 ['pa','pb'].forEach(function(s){$(s).appendChild(el('option',{value:'',text:'고르기'}));for(var g=0;g<10;g++){var o=el('optgroup',{label:R.SK[g]+' '+R.S[g]});ORD.slice(g*6,g*6+6).forEach(function(i){o.appendChild(el('option',{value:i,text:ko(i)+' '+hj(i)}))});$(s).appendChild(o)}$(s).addEventListener('change',pair)});
 ORD.forEach(function(i){$('grid').appendChild(el('button',{type:'button',text:ko(i),on:function(){$('chart').hidden=$('pick').hidden=true;setMe(i,true)}}))});
 var q=/^#p=(\d+)-(\d+)(?:-(\w+))?$/.exec(location.hash);if(q&&q[1]<60&&q[2]<60){$('pa').value=+q[1];$('pb').value=+q[2];setDoor(DOORS.indexOf(q[3])<0?'fri':q[3]);$('pairsec').scrollIntoView()}
-window.IljuDraw=drawCard;window.IljuDrawPair=drawPair;window.IljuPair=result;
+function wake(){if(OPEN)return;enter();if(OPEN)pair()}
+addEventListener('storage',wake);addEventListener('focus',wake);document.addEventListener('visibilitychange',function(){if(!document.hidden)wake()});
+if(location.hostname==='127.0.0.1'){window.IljuDraw=drawCard;window.IljuDrawPair=drawPair;window.IljuPair=result}
 })();
