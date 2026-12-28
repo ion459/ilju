@@ -48,9 +48,9 @@ function setMe(i,scroll){me=i;$('pa').value=i;var x=ILJU[i],c=$('card');clear(c)
    el('dl',{},[el('dt',{text:'강점'}),el('dd',{text:x.s}),el('dt',{text:'주의할 점'}),el('dd',{text:x.c}),el('dt',{text:'대하는 법'}),el('dd',{text:x.h})]),
    el('p',{cls:'basis',text:'어떤 글자에서 읽었나: '+x.b.join(' · ')})]));
   rec();pair();if(scroll)$('cardsec').scrollIntoView({behavior:'smooth'})}
-function toBlog(i){var t=new Date(Date.UTC(2027,0,1+(i-16+60)%60)),open=Date.now()>=t.getTime()-9*36e5+7*36e5,k=ko(i)+'일주';
+function toBlog(i){var open=ILJU_POST[i]||Date.now()>=Date.UTC(2027,0,1,9,30),k=ko(i)+'일주';
   return el('a',{cls:'toblog',href:blogTo(i),target:'_blank',rel:'noopener',referrerpolicy:'origin'},[el('b',{text:open?k+' 이야기, 블로그에서 더 읽기':'블로그에서 일주 이야기 읽기'}),
-   el('span',{text:open?'일상 장면, 옛 책의 구절, 심리학·데이터·AI의 눈으로 다시 본 '+k+'입니다.':k+' 이야기는 그날의 일진에 맞추어 '+(t.getUTCMonth()+1)+'월 '+t.getUTCDate()+'일에 올라옵니다. 먼저 올라온 글부터 읽어 보세요.'})])}
+   el('span',{text:open?'일상 장면, 옛 책의 구절, 심리학·데이터·AI의 눈으로 다시 본 '+k+'입니다.':'예순 가지 일주 이야기를 새해 첫날까지 모두 올립니다. '+k+' 글이 아직 없다면 먼저 올라온 글부터 읽어 보세요.'})])}
 function why(a,b){var r=R.of(a,b),s={hap:'천간이 합을 이루고,',chung:'천간이 서로를 깨우고,',same:'천간이 같고,',sib:'같은 '+R.EL[(a%10)>>1]+' 기운이고,',gen:r.s.from==='a'?'내가 북돋아 주고,':'나를 북돋아 주고,',ctl:r.s.from==='a'?'내가 다잡아 주고,':'나를 다잡아 주고,'}[r.s.t];
   var k=r.b.includes('same')?'지지가 같아 생활의 결이 닮았습니다.':r.b.includes('yuk')?'지지는 육합으로 맞물립니다.':r.b.includes('sam')?'지지는 같은 목표를 향합니다.':r.b.includes('bang')?'지지는 같은 계절에 있습니다.':r.ta*r.tb<0?'계절의 온도가 달라 서로에게 새롭습니다.':'지지는 서로의 거리를 지켜 줍니다.';
   if(r.b.includes('hae')&&!r.b.includes('bang')||r.b.includes('pa')&&!r.b.includes('yuk'))k='지지는 가끔 다시 맞춰 볼 일이 생깁니다.';return s+' '+k}
