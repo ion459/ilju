@@ -48,3 +48,4 @@ footer{margin-top:34px;font-size:15px;color:var(--ink3)}a{color:var(--e4)}
 .toblog{background:var(--red);border-color:var(--red);max-width:440px;margin-left:auto;margin-right:auto;box-sizing:border-box}.toblog b{color:#fff;font-size:20px}.toblog b::after{content:' →'}.toblog span{color:#fff}
 .gate{max-width:440px;margin:20px auto 0;text-align:center;box-sizing:border-box}.gate b{font-size:19px}.gate p{margin:6px 0 14px;font-size:16px;color:var(--ink2)}.gate small{display:block;margin-top:10px;font-size:15px;color:var(--ink2)}
 .gate .go{display:block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:20px;padding:15px 18px;border-radius:12px}.gate .go::after{content:' →'}
+.say{display:block;margin:10px auto 0;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--ink);border-radius:10px;padding:10px 16px;cursor:pointer}

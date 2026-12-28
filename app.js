@@ -43,7 +43,7 @@ function show(p,r){var c=$('chart');clear(c);c.hidden=false;
 function setMe(i,scroll){me=i;$('pa').value=i;var x=ILJU[i],c=$('card');clear(c);$('cardsec').hidden=$('recsec').hidden=false;
   var pic=el('img',{cls:'pic',alt:ko(i)+'일주 카드. '+x.k+'. '+x.t.join(' ')+' 강점 '+x.s+' 주의할 점 '+x.c+' 대하는 법 '+x.h,width:1080,height:1350});
   blobOf(i).then(function(b){if(me===i)pic.src=URL.createObjectURL(b)});
-  c.appendChild(pic);c.appendChild(el('div',{cls:'acts mid'},[el('button',{type:'button',cls:'btn ink',text:'카드 보내기 · 저장',on:function(){send(blobOf(i),ko(i)+'일주','나는 '+ko(i)+'일주래. 너는 어떤 일주야?',c.querySelector('.done'))}})]));c.appendChild(el('p',{cls:'done',role:'status'}));c.appendChild(toBlog(i));
+  c.appendChild(pic);c.appendChild(el('div',{cls:'acts mid'},[el('button',{type:'button',cls:'btn ink',text:'카드 보내기',on:function(){send(blobOf(i),ko(i)+'일주','나는 '+ko(i)+'일주래. 너는 어떤 일주야?',c.querySelector('.done'))}})]));c.appendChild(el('p',{cls:'done',role:'status'}));c.appendChild(toBlog(i));
   c.appendChild(el('div',{cls:'detail'},[el('h3',{text:ko(i)+'일주 카드 크게 읽기'}),el('p',{text:x.t.join(' ')}),
    el('dl',{},[el('dt',{text:'강점'}),el('dd',{text:x.s}),el('dt',{text:'주의할 점'}),el('dd',{text:x.c}),el('dt',{text:'대하는 법'}),el('dd',{text:x.h})]),
    el('p',{cls:'basis',text:'어떤 글자에서 읽었나: '+x.b.join(' · ')})]));
@@ -73,14 +73,14 @@ function result(a,b,d){d=d||door;var r=R.of(a,b),D=ILJU_REL[d],g=((((b%10)>>1)-(
   if(r.ta*r.tb<0)o.lines.push(W.temp.mix.replace('{c}',r.ta<0?na:nb).replace('{w}',r.ta<0?nb:na));
   return o}
 function gate(a){var p=ILJU_POST[a]?ko(a)+'일주 글에서 열기':'블로그에서 열기';
-  return el('div',{cls:'gate'},[el('b',{text:'나머지는 블로그에서 열립니다'}),el('p',{text:'블로그 글 속의 일주 페이지 링크를 누르면 카드 전체가 열립니다. 저장하고 보낼 수도 있습니다.'}),
+  return el('div',{cls:'gate'},[el('b',{text:'나머지는 블로그에서 열립니다'}),el('p',{text:'블로그 글 속의 일주 페이지 링크를 누르면 카드 전체가 열립니다. 카카오톡으로 보낼 수도 있습니다.'}),
    el('a',{cls:'go',href:blogTo(a),target:'_blank',rel:'noopener',referrerpolicy:'origin',text:p}),el('small',{text:'한 번 열면 이 기기에서 7일 동안 그대로 쓸 수 있습니다.'})])}
 function pair(){var a=+$('pa').value,b=+$('pb').value,x=$('pair');clear(x);if($('pa').value===''||$('pb').value==='')return;var o=result(a,b),D=ILJU_REL[door],d=door,key=[a,b,d].join();x.setAttribute('data-k',key);
   var pic=el('img',{cls:'pic',width:1080,height:1350,alt:ko(a)+'일주와 '+ko(b)+'일주가 '+D.n+' 만나면. '+o.lines[0]+(OPEN?' '+o.tips.join(' ')+' '+o.fr+' '+o.fix:'')}),job=toBlob(drawPair(a,b,d,!OPEN)),done=el('p',{cls:'done',role:'status'});
   job.then(function(f){if(x.getAttribute('data-k')===key)pic.src=URL.createObjectURL(f)});
   x.appendChild(el('div',{cls:'acts'}));x.appendChild(pic);
   if(!OPEN)return void x.appendChild(gate(a));
-  x.appendChild(el('div',{cls:'acts mid'},[el('button',{type:'button',cls:'btn ink',text:'두 사람 카드 보내기 · 저장',on:function(){send(job,ko(a)+'_'+ko(b)+'_'+D.n,D.w?'우리 둘이 함께 일하면 이런 사이라고 하네요. 어떻게 생각하세요?':'우리 둘이 이런 사이래 ㅎㅎ 어떻게 생각해?',done)}})]));x.appendChild(done);
+  x.appendChild(el('div',{cls:'acts mid'},[el('button',{type:'button',cls:'btn ink',text:'두 사람 카드 보내기',on:function(){send(job,ko(a)+'_'+ko(b)+'_'+D.n,D.w?'우리 둘이 함께 일하면 이런 사이라고 하네요. 어떻게 생각하세요?':'우리 둘이 이런 사이래 ㅎㅎ 어떻게 생각해?',done)}})]));x.appendChild(done);
   x.appendChild(el('details',{cls:'pairbox'},[el('summary',{text:'글로 자세히 읽기'}),el('div',{cls:'hj'},[gz(a),' · ',gz(b)]),el('p',{cls:'tone'},['살펴볼 결 '].concat(o.tone.map(function(t){return el('span',{text:t})}))),el('p',{cls:'memo',text:W.hint}),el('p',{cls:'who',text:D.who})].concat(o.lines.map(function(l){return el('p',{text:l})}),
    [el('h3',{text:'잘 지내기 위한 세 가지'}),el('ol',{},o.tips.map(function(t){return el('li',{text:t})}).concat([el('li',{},[el('b',{text:'나를 대할 때: '}),ILJU[a].h,el('br'),el('b',{text:'상대를 대할 때: '}),ILJU[b].h])])),
    el('h3',{text:'부딪히기 쉬운 지점과 푸는 법'}),el('p',{text:o.fr}),el('p',{text:'→ '+o.fix}),
@@ -143,14 +143,19 @@ var KO1='CardKo,CardHan,"Nanum Myeongjo","Noto Serif KR",serif',HN1='CardHan,"No
 function brk(g,s,w){var L=[''],k=0;s.split(' ').forEach(function(q){if(L[k]&&g.measureText(L[k]+' '+q).width>w){k++;L[k]=''}L[k]+=(L[k]?' ':'')+q});return L}
 function bal(g,s,w){var n=brk(g,s,w).length,v=w;while(n>1&&v>w*.5&&brk(g,s,v-10).length===n)v-=10;return brk(g,s,v)}
 function fonts(){return document.fonts?Promise.all([['700 48px CardKo','가'],['400 32px CardKo','가'],['700 80px CardHan','甲']].map(function(q){return document.fonts.load(q[0],q[1]).catch(function(){})})):Promise.resolve()}
-function toBlob(p){return p.then(function(c){return new Promise(function(ok){c.toBlob(ok,'image/png')})})}
+function toBlob(p){return p.then(function(c){return new Promise(function(ok){c.toBlob(ok,'image/jpeg',.93)})})}
 var KEEP={};function blobOf(i){return KEEP[i]||(KEEP[i]=toBlob(drawCard(i)))}
-function send(job,name,say,done){var msg=say+'\n'+BLOG,copied=false;
-  var cp=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(msg).then(function(){copied=true},function(){}):Promise.resolve();
-  var tell=function(how){done.textContent=how+(copied?' 함께 보낼 한마디와 블로그 주소도 복사해 두었습니다. 카카오톡 대화창에 붙여 넣어 보세요.':'')};
-  job.then(function(b){var f=window.File?new File([b],name+'.png',{type:'image/png'}):null;
-  if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches)return navigator.share({files:[f]}).then(function(){tell('카드를 보냈습니다.')},function(){tell('')});
-  var a=el('a',{href:URL.createObjectURL(b),download:name+'.png'});document.body.appendChild(a);a.click();a.remove();return cp.then(function(){tell('카드를 저장했습니다.')})})}
+function toPng(b){return new Promise(function(ok,no){var m=new Image(),u=URL.createObjectURL(b);m.onload=function(){var c=el('canvas',{width:m.naturalWidth,height:m.naturalHeight});c.getContext('2d').drawImage(m,0,0);URL.revokeObjectURL(u);c.toBlob(ok,'image/png')};m.onerror=no;m.src=u})}
+function copyText(t){return navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(function(){return true},function(){return false}):Promise.resolve(false)}
+function send(job,name,say,done){var msg=say+'\n'+BLOG,touch=matchMedia('(pointer:coarse)').matches,NOTE=' 함께 보낼 한마디와 블로그 주소도 복사해 두었습니다. 대화창에 붙여 넣어 보세요.';
+  if(!touch){var hand=function(){done.textContent='위의 카드 그림을 마우스 오른쪽 버튼으로 눌러 복사한 다음, 카카오톡 대화창에 붙여 넣어 주세요.'};
+    if(!(navigator.clipboard&&navigator.clipboard.write&&window.ClipboardItem))return hand();
+    return navigator.clipboard.write([new ClipboardItem({'image/png':job.then(toPng)})]).then(function(){done.textContent='카드를 복사했습니다. 카카오톡 대화창에서 Ctrl+V(맥은 ⌘V)로 붙여 넣어 보내세요. ';
+      var q=el('button',{type:'button',cls:'say',text:'한마디와 블로그 주소도 복사하기',on:function(){copyText(msg).then(function(ok){q.textContent=ok?'한마디를 복사했습니다. 대화창에 붙여 넣으세요':'복사하지 못했습니다'})}});done.appendChild(q)},hand)}
+  var cp=copyText(msg),hold=function(){return cp.then(function(ok){done.textContent='위의 카드 그림을 길게 누르면 카카오톡으로 보낼 수 있습니다.'+(ok?NOTE:'')})};
+  return job.then(function(b){var f=window.File?new File([b],name+'.jpg',{type:'image/jpeg'}):null;
+    if(!(f&&navigator.canShare&&navigator.canShare({files:[f]})))return hold();
+    return navigator.share({files:[f]}).then(function(){return cp.then(function(ok){done.textContent='카드를 보냈습니다.'+(ok?NOTE:'')})},function(e){if(e&&e.name==='AbortError')done.textContent='';else return hold()})})}
 var ORD=[];for(var a=0;a<10;a++)for(var b=a%2;b<12;b+=2)ORD.push((6*a-5*b+60)%60);
 ['pa','pb'].forEach(function(s){$(s).appendChild(el('option',{value:'',text:'고르기'}));for(var g=0;g<10;g++){var o=el('optgroup',{label:R.SK[g]+' '+R.S[g]});ORD.slice(g*6,g*6+6).forEach(function(i){o.appendChild(el('option',{value:i,text:ko(i)+' '+hj(i)}))});$(s).appendChild(o)}$(s).addEventListener('change',pair)});
 ORD.forEach(function(i){$('grid').appendChild(el('button',{type:'button',text:ko(i),on:function(){$('chart').hidden=$('pick').hidden=true;setMe(i,true)}}))});
