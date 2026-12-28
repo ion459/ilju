@@ -71,12 +71,13 @@ function result(a,b,d){d=d||door;var r=R.of(a,b),D=ILJU_REL[d],g=((((b%10)>>1)-(
   if(hard&&hard!==k)o.lines.push(f(H.line).replace('지지가','다만 지지에는').replace(/ (형|파|해)입니다\. /,' $1도 있습니다. '));
   if(za===zb&&[4,6,9,11].indexOf(za)>=0)o.lines.push(f(W.self));
   if(r.ta*r.tb<0)o.lines.push(W.temp.mix.replace('{c}',r.ta<0?na:nb).replace('{w}',r.ta<0?nb:na));
-  return o}
+  var V=ILJU_LIFE[D.w?1:0][k];if(k==='sam')V=V[[2,8,5,11].indexOf(zb)>=0?0:[0,3,6,9].indexOf(zb)>=0?1:2];if(k==='none')V=V[((R.bEl[zb]-R.bEl[za])+5)%5];
+  o.head=G[0].split('. ')[0].replace(/\.$/,'')+'. '+V;o.card=[f(z.tip),ILJU[b].h];return o}
 function gate(a){var p=ILJU_POST[a]?ko(a)+'일주 글에서 열기':'블로그에서 열기';
   return el('div',{cls:'gate'},[el('b',{text:'나머지는 블로그에서 열립니다'}),el('p',{text:'블로그 글 속의 일주 페이지 링크를 누르면 카드 전체가 열립니다. 카카오톡으로 보낼 수도 있습니다.'}),
    el('a',{cls:'go',href:blogTo(a),target:'_blank',rel:'noopener',referrerpolicy:'origin',text:p}),el('small',{text:'한 번 열면 이 기기에서 7일 동안 그대로 쓸 수 있습니다.'})])}
 function pair(){var a=+$('pa').value,b=+$('pb').value,x=$('pair');clear(x);if($('pa').value===''||$('pb').value==='')return;var o=result(a,b),D=ILJU_REL[door],d=door,key=[a,b,d].join();x.setAttribute('data-k',key);
-  var pic=el('img',{cls:'pic',width:1080,height:1350,alt:ko(a)+'일주와 '+ko(b)+'일주가 '+D.n+' 만나면. '+o.lines[0]+(OPEN?' '+o.tips.join(' ')+' '+o.fr+' '+o.fix:'')}),job=toBlob(drawPair(a,b,d,!OPEN)),done=el('p',{cls:'done',role:'status'});
+  var pic=el('img',{cls:'pic',width:1080,height:1350,alt:ko(a)+'일주와 '+ko(b)+'일주가 '+D.n+' 만나면. '+o.head+(OPEN?' '+o.card.join(' ')+' '+o.fr+' '+o.fix:'')}),job=toBlob(drawPair(a,b,d,!OPEN)),done=el('p',{cls:'done',role:'status'});
   job.then(function(f){if(x.getAttribute('data-k')===key)pic.src=URL.createObjectURL(f)});
   x.appendChild(el('div',{cls:'acts'}));x.appendChild(pic);
   if(!OPEN)return void x.appendChild(gate(a));
@@ -129,8 +130,8 @@ function drawPair(a,b,d,peek){var o=result(a,b,d),D=ILJU_REL[d],e=(a%10)>>1,e2=(
     g.font='700 48px '+HN1;g.fillStyle=EK[p[1]];g.fillText(ha,x0,GY+SH+58);g.fillStyle=EK[R.bEl[i%12]];g.fillText(hb,x0+wa,GY+SH+58);g.fillStyle='#2b2a27';g.font='700 34px '+KO1;g.fillText(k,x0+wa+wb+14,GY+SH+54);
     g.textAlign='center';g.font='400 27px '+KO1;g.fillStyle='#4a4740';g.fillText(ILJU[i].k,cx,GY+SH+98);
     var who=n?'상대':'나';g.font='700 25px '+KO1;var ww=g.measureText(who).width+30;rr(g,x+16,GY+16,ww,42,21);g.fillStyle='rgba(255,251,242,.94)';g.fill();g.fillStyle='#2b2a27';g.fillText(who,x+16+ww/2,GY+46)});
-  var H=null,hs=42;for(;;hs-=2){g.font='700 '+hs+'px '+KO1;H=bal(g,o.lines[0],880);if(H.length<=2||hs<=32)break}
-  var rows=[['해 보기',o.tips[0]],['',o.tips[1]],['부딪힐 때',o.fr],['푸는 법',o.fix]],fs=38,lh=50,L,n,top=GY+SH+98,bot=1200;
+  var H=null,hs=42;for(;;hs-=2){g.font='700 '+hs+'px '+KO1;H=bal(g,o.head,880);if(H.length<=2||hs<=32)break}
+  var rows=[['해 보기',o.card[0]],['대하는 법',o.card[1]],['부딪힐 때',o.fr],['푸는 법',o.fix]],fs=38,lh=50,L,n,top=GY+SH+98,bot=1200;
   for(;;fs-=1){g.font='400 '+fs+'px '+KO1;lh=Math.round(fs*1.32);L=rows.map(function(q){return[q[0],bal(g,q[1],724)]});n=L.reduce(function(v,q){return v+q[1].length},0);
     if(top+34+H.length*(hs+12)+24+n*lh+3*12<=bot||fs<=26)break}
   var used=H.length*(hs+12)+n*lh,gap=Math.min(26,(bot-top-used)/6.2),y=top+gap*1.25+hs;
